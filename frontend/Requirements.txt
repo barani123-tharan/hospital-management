@@ -1,0 +1,66 @@
+HOSPITAL MANAGEMENT SYSTEM  /  TEAM REQUIREMENTS  /  v1
+Single hospital | Outpatient MVP | Suggested work split
+Use fictional data throughout development and demos. Keep patient records,
+credentials and private links out of this shared requirements folder.
+
+SHARED DEMO
+A patient books a visit. Reception checks them in and issues a queue token.
+The assigned doctor records the consultation and issues a prescription.
+If the doctor orders a test, lab staff submit the result and an authorized
+reviewer releases it. Reception records payment. The patient can download
+their own prescription, released report and receipt from the portal.
+
+Use the same states in Figma, React and Django.
+Visit    Booked > Checked in > In consultation > Completed
+         A booked visit can also be cancelled, rescheduled or marked no-show.
+Lab      Ordered > In review > Released. Return for correction before release.
+Invoice  Unpaid > Part paid > Paid. Display rupees and hospital time (IST).
+
+FRONTEND  /  React, Vite, React Router, Tailwind CSS and Axios
+
+FE-1  Public site and account access
+Build Home, About, Departments, Doctors, Doctor Profile, Services, Emergency
+Contacts, FAQ, Contact and policy pages. Connect Book Appointment from each
+doctor profile and preselect that doctor. Use approved contact details only.
+Build patient sign-up, login, verification, password reset, staff MFA, logout
+and session expiry. Route each user to the correct dashboard.
+
+FE-2  Patient portal and appointments
+Show next visit, upcoming and past bookings, documents, bills and alerts.
+Offer department > doctor > date > available slot > review > confirm.
+Show booking ID, doctor, date and time after the server confirms. Disable
+repeat submission. On a slot conflict, retain the doctor and date, refresh
+slots and let the patient choose again. Keep the original visit if a change
+fails. Confirm cancellation. Only offer downloads the user can access.
+
+FE-3  Reception, billing and administration
+Search by patient ID or phone. Confirm identity before selecting a match.
+Register walk-ins, book a slot, check in once, print the token and update
+the queue. Show itemized consultation and test fees, total, amount paid and
+balance. Record cash or UPI payments and print the server-issued receipt.
+Give admins staff activation, roles, departments, schedules, fees and daily
+counts. Separate admin controls from patient charts.
+
+FE-4  Doctor and laboratory
+Show the assigned queue, selected patient, allergies, history and notes.
+Support prescription rows with medicine, dose, route, frequency, duration
+and instructions. Review before signing. Include test orders and follow-up.
+Lab screens need order search, patient and specimen checks, result upload,
+review, correction and release. Display signed documents as read-only.
+
+INTEGRATION AND ACCEPTANCE
+- Agree on /api/v1/ responses with backend. Use mock fixtures until ready.
+- Handle loading, empty, validation, offline, expired session, forbidden,
+  slot conflict and server errors. Prevent duplicate writes during retries.
+- Keep private data out of URLs, browser storage, analytics and console logs.
+- Verify the shared demo at 360, 768 and 1440 px and with keyboard only.
+- Test two users competing for one slot, a failed reschedule, a partial
+  payment and a patient trying to open another patient's report.
+- Hand over routes, reusable components, setup notes, sample environment
+  variables without secrets, test results and a recorded dummy-data demo.
+
+LATER RELEASES
+Plan admissions, beds, nursing, pharmacy, blood bank, ambulance dispatch,
+insurance, online payments, payroll and multi-branch features separately.
+Before a live rollout, agree on clinical review, privacy, retention, staff
+access and recovery procedures with the hospital.

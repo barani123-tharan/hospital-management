@@ -1,0 +1,72 @@
+HOSPITAL MANAGEMENT SYSTEM  /  TEAM REQUIREMENTS  /  v1
+Single hospital | Outpatient MVP | Suggested work split
+Use fictional data throughout development and demos. Keep patient records,
+credentials and private links out of this shared requirements folder.
+
+SHARED DEMO
+A patient books a visit. Reception checks them in and issues a queue token.
+The assigned doctor records the consultation and issues a prescription.
+If the doctor orders a test, lab staff submit the result and an authorized
+reviewer releases it. Reception records payment. The patient can download
+their own prescription, released report and receipt from the portal.
+
+Use the same states in Figma, React and Django.
+Visit    Booked > Checked in > In consultation > Completed
+         A booked visit can also be cancelled, rescheduled or marked no-show.
+Lab      Ordered > In review > Released. Return for correction before release.
+Invoice  Unpaid > Part paid > Paid. Display rupees and hospital time (IST).
+
+UI/UX  /  Figma design and handoff
+
+UX-1  Map the experience
+Create Figma pages for sitemap, user flows, wireframes, components, final
+screens, prototype and handoff. Start with mobile patient booking and the
+desktop reception queue. Use fictional names and sample documents.
+
+UX-2  Public and patient screens
+Design Home, About, Departments, Doctors, Doctor Profile, Services,
+Emergency Contacts, FAQ, Contact and policy templates. Keep emergency
+contact details easy to find. Include sign-up, login, verification, staff
+MFA, password reset and expired session screens.
+Prototype doctor selection, calendar, slots, review, confirmation, reschedule
+and cancellation. Show next visit, token, visit history, prescriptions,
+released reports, bills, receipts and notifications in the patient portal.
+
+UX-3  Staff screens
+Reception    Patient search, possible duplicate, registration, walk-in,
+             queue, check-in, token print, invoice and payment receipt.
+Doctor       Assigned queue, patient identity, allergy banner, history,
+             notes, prescription review and signing, lab order, follow-up.
+Lab          Order list, specimen match, upload, review, return and release.
+Admin        Daily totals, users, roles, departments, schedules and fees.
+Design A4 print layouts for prescription, report and invoice. Include a
+compact token layout. Keep patient names off public queue displays.
+
+UX-4  Design system
+Use Auto Layout, named variants and an 8 px spacing scale. Suggested palette
+uses navy #0F172A, blue #2563EB, teal #0D9488, gray #F1F5F9 and white.
+Reserve red #DC2626 for urgent or destructive actions. Check contrast for
+each pairing. Pair status colors with text. Use readable 16 px body text,
+visible focus, persistent field labels and 44 px touch targets.
+Build buttons, fields, date picker, slot selector, navigation, tables,
+cards, status badges, alerts, dialogs, pagination and document previews.
+Specify default, focus, hover, disabled, loading, empty and error states.
+
+PROTOTYPE AND ACCEPTANCE
+- Show layouts at 360, 768 and 1440 px. Explain how tables become mobile
+  cards and how navigation collapses. Allow space for Tamil translations.
+- Prototype a slot conflict with retry, a failed reschedule that preserves
+  the original booking, a lab correction and a partial payment.
+- Show the patient and action clearly before signing or releasing. Include
+  access denied, offline and session timeout screens.
+- Ask a teammate to book a visit, check in a walk-in and find a receipt
+  without coaching. Record confusing steps and revise before handoff.
+- Deliver the Figma link, clickable flows, tokens, SVG assets, print designs
+  and annotated screen states. Review field names with backend and component
+  behavior with frontend before marking each screen ready.
+
+LATER RELEASES
+Plan admissions, beds, nursing, pharmacy, blood bank, ambulance dispatch,
+insurance, online payments, payroll and multi-branch features separately.
+Before a live rollout, agree on clinical review, privacy, retention, staff
+access and recovery procedures with the hospital.

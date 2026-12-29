@@ -1,0 +1,81 @@
+HOSPITAL MANAGEMENT SYSTEM  /  TEAM REQUIREMENTS  /  v1
+Single hospital | Outpatient MVP | Suggested work split
+Use fictional data throughout development and demos. Keep patient records,
+credentials and private links out of this shared requirements folder.
+
+SHARED DEMO
+A patient books a visit. Reception checks them in and issues a queue token.
+The assigned doctor records the consultation and issues a prescription.
+If the doctor orders a test, lab staff submit the result and an authorized
+reviewer releases it. Reception records payment. The patient can download
+their own prescription, released report and receipt from the portal.
+
+Use the same states in Figma, React and Django.
+Visit    Booked > Checked in > In consultation > Completed
+         A booked visit can also be cancelled, rescheduled or marked no-show.
+Lab      Ordered > In review > Released. Return for correction before release.
+Invoice  Unpaid > Part paid > Paid. Display rupees and hospital time (IST).
+
+BACKEND  /  Django, Django REST Framework and PostgreSQL or MySQL
+
+BE-1  Accounts and permissions
+Use secure Django sessions, CSRF validation, staff MFA, login throttling,
+password reset and session expiry. Public registration creates patients
+only. Admins provision staff accounts and assign roles.
+Check permissions on every list, detail, download and write request.
+Patients see only their own records. Reception manages registration,
+appointments and bills. Doctors access assigned cases. Lab staff see
+assigned orders. Only designated reviewers release reports. Admin rights
+alone do not grant clinical access. Audit reads, exports and changes.
+
+BE-2  Data and appointment rules
+Model users, roles, patients, departments, doctors, schedules, slots,
+appointments, queue tokens, consultations, prescription items, lab orders,
+report versions, invoices, invoice lines, payments, alerts and audit events.
+Use foreign keys, unique patient IDs and indexed doctor/date lookups.
+Store times in UTC. Validate schedules, leave and past slots on the server.
+Lock the slot inside a transaction and enforce one active booking per slot.
+Reschedule atomically. Issue one token per visit, unique per doctor/day.
+Allow no-show only after the slot passes. Reject invalid state transitions.
+
+BE-3  Clinical records and private files
+Validate prescription fields. Preserve signed versions and append corrections
+with author, reason and time. Record the order, submitter, reviewer and
+release time. Restrict file types and size, scan uploads, use private storage
+and authorize each download. Keep drafts invisible to patients.
+Create in-app alerts after commit for booking changes, released reports and
+receipts. Avoid clinical details in external notifications.
+
+BE-4  Billing and API handoff
+Calculate totals from stored fee snapshots in integer paise. Reject negative,
+zero or excess payments. Deduplicate retries with an idempotency key. Record
+cash or confirmed UPI collection, issue a unique receipt and update balance.
+Return PDFs for authorized prescriptions, reports and receipts.
+
+Proposed endpoints under /api/v1/  (publish exact schemas in OpenAPI)
+POST auth/login, auth/logout, auth/reset, auth/verify
+GET  me, departments, doctors, slots?doctor_id=7&date=2027-01-06
+POST patients, appointments, appointments/{id}/reschedule
+POST appointments/{id}/cancel, appointments/{id}/check-in
+GET  queue, appointments, notifications, dashboard
+POST consultations, prescriptions, lab-orders, reports
+POST prescriptions/{id}/sign, reports/{id}/release, invoices/{id}/payments
+GET  prescriptions/{id}/pdf, reports/{id}/pdf, receipts/{id}/pdf
+Provide staff, schedule and fee management endpoints for admins.
+Example booking body  {"slot_id":42}  (patient from authenticated session)
+Example conflict  409 {"code":"slot_taken","message":"Choose another time."}
+Document reception booking on behalf of a patient and all error responses.
+
+ACCEPTANCE AND DELIVERY
+- Concurrent requests for one slot produce one booking and one conflict.
+- A different patient cannot list or download the owner's report. A draft
+  remains private. A repeated payment request returns the original receipt.
+- A Rs 500 bill with Rs 200 collected shows Rs 300 due. Test failed writes.
+- Deliver ER diagram, migrations, fictional seed data, API examples, role
+  tests, setup guide, encrypted backup plan and a tested restore procedure.
+
+LATER RELEASES
+Plan admissions, beds, nursing, pharmacy, blood bank, ambulance dispatch,
+insurance, online payments, payroll and multi-branch features separately.
+Before a live rollout, agree on clinical review, privacy, retention, staff
+access and recovery procedures with the hospital.
